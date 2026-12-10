@@ -59,7 +59,7 @@ dd{margin:0}
 .c-wg{background:repeating-linear-gradient(135deg,#fff 0 5px,#3a9a4a 5px 10px)}.c-g{background:#3a9a4a}
 .c-wb{background:repeating-linear-gradient(135deg,#fff 0 5px,#2f6fc0 5px 10px)}.c-b{background:#2f6fc0}
 .c-wn{background:repeating-linear-gradient(135deg,#fff 0 5px,#7a4a2a 5px 10px)}.c-n{background:#7a4a2a}
-#adresser td:first-child,#wireshark td:first-child,#lag td:first-child{white-space:nowrap}
+#adresser td:first-child,#wireshark td:first-child,#lag td:first-child,#frame td:nth-child(2){white-space:nowrap}
 #adresser td:first-child code,#wireshark td:first-child code{overflow-wrap:normal}
 .hint{font-size:.85rem;color:var(--muted);margin:0}
 .hide{display:none!important}
@@ -102,6 +102,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 16px 32px}
     <a href="#kommandolinjen">Kommandolinjen</a>
     <a href="#kommandoer">Kommandoer</a>
     <a href="#wireshark">Wireshark</a>
+    <a href="#frame">Læs en frame</a>
     <a href="#adresser">Adresser og tal</a>
     <a href="#kabel">Kabel T568B</a>
     <a href="#lag">OSI og TCP/IP</a>
@@ -183,6 +184,21 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 16px 32px}
   </div>
   <div style="height:18px"></div>
 
+  <section class="card" id="frame">
+    <h2>Sådan læser du en frame i Wireshark<span class="m">M2</span></h2>
+    <p class="sub">Én linje i pakkelisten øverst er én frame. Klik på den, og læs det midterste felt oppefra og ned. <b>Oppefra og ned i Wireshark er det samme som udefra og ind i kuverten.</b> Klik på trekanten for at folde en linje ud.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Linje i midterste felt</th><th>Layer</th><th>Her finder du</th></tr></thead>
+      <tbody>
+        <tr><td><code>Frame 12: ...</code></td><td class="na">ikke et layer</td><td>Wiresharks egne oplysninger: nummer, tid og længde.</td></tr>
+        <tr><td><code>Ethernet II</code></td><td>2</td><td><b>Source</b> og <b>Destination</b> (MAC-adresser) og <b>Type</b>, fx IPv4 (0x0800) eller ARP (0x0806).</td></tr>
+        <tr><td><code>Internet Protocol Version 4</code></td><td>3</td><td><b>Source Address</b> og <b>Destination Address</b> (IP-adresser).</td></tr>
+        <tr><td><code>Transmission Control Protocol</code> eller <code>User Datagram Protocol</code></td><td>4</td><td><b>Source Port</b> og <b>Destination Port</b>, fx 80 for en hjemmeside.</td></tr>
+        <tr><td>Indholdet, fx <code>Hypertext Transfer Protocol</code></td><td>7</td><td>Det, programmet sender, fx <code>GET / HTTP/1.1</code>.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint" style="margin-top:.6rem">Ikke alle frames har alle linjer. En ARP-frame har kun Ethernet II og Address Resolution Protocol. Et ping har Ethernet II, IPv4 og ICMP, men ingen porte. Klikker du på en linje i midten, viser det nederste felt, hvilke bytes den fylder.</p>
+  </section>
   <div class="grid2">
   <section class="card" id="kabel">
     <h2>Kabel: T568B<span class="m">M2</span></h2>
